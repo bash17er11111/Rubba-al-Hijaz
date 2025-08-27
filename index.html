@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>مطعم ربا الحجاز البخاري</title>
+  <style>
+    :root {
+      --bg: #d10000; /* أحمر */
+      --tile: #ffd400; /* أصفر */
+      --tile-hover: #ffdf4d;
+      --text: #1a1a1a;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { height: 100%; margin: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, "Noto Kufi Arabic", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+    }
+
+    .wrap {
+      width: min(900px, 94vw);
+      padding: 20px;
+    }
+
+    .title {
+      text-align: center;
+      color: #fff;
+      margin: 10px 0 18px;
+      font-size: clamp(20px, 4vw, 28px);
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 640px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .tile {
+      background: var(--tile);
+      border-radius: 16px;
+      min-height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      text-decoration: none;
+      padding: 20px;
+      transition: transform .25s ease, background-color .15s ease, box-shadow .2s ease;
+      box-shadow: 0 6px 0 rgba(0,0,0,.15);
+      opacity: 0;
+      transform: translateY(-50px);
+    }
+
+    .tile.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tile:hover, .tile:focus-visible {
+      background: var(--tile-hover);
+      transform: scale(1.07);
+      box-shadow: 0 10px 12px rgba(0,0,0,.2);
+    }
+
+    .tile:active {
+      transform: scale(1.02);
+      box-shadow: 0 6px 8px rgba(0,0,0,.15);
+    }
+
+    .tile span {
+      display: block;
+      font-size: clamp(22px, 4.4vw, 34px);
+      font-weight: 800;
+    }
+
+    .emoji { font-size: 1.2em; margin-left: .35em; }
+
+    .footer {
+      text-align: center;
+      color: #fff;
+      margin-top: 14px;
+      font-size: 13px;
+    }
+
+    /* صفحة القائمة */
+    #menuPage { display: none; color: #fff; }
+    #menuPage.active { display: block; animation: fadeIn .6s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .backBtn {
+      display: inline-block;
+      margin-bottom: 15px;
+      padding: 10px 20px;
+      background: var(--tile);
+      border-radius: 12px;
+      font-weight: bold;
+      color: #000;
+      text-decoration: none;
+      transition: transform .2s ease;
+    }
+    .backBtn:hover { transform: scale(1.05); background: var(--tile-hover); }
+
+    .contacts {
+      margin-top: 20px;
+      text-align: center;
+      color: #fff;
+    }
+    .contacts p { margin: 4px 0; font-size: 14px; }
+    .contacts small { display: block; font-size: 12px; opacity: .9; }
+  </style>
+</head>
+<body>
+  <main class="wrap" role="main">
+    <div id="homePage">
+      <h1 class="title">مرحباً بكم في مطعم ربا الحجاز البخاري</h1>
+      <section class="grid">
+        <a id="mapLink" class="tile" href="#" rel="noopener" target="_blank">
+          <span><span class="emoji">📍</span> موقع المطعم</span>
+        </a>
+        <a id="menuLink" class="tile" href="#">
+          <span><span class="emoji">🍽</span> قائمة الطعام</span>
+        </a>
+      </section>
+      
+      <div class="contacts">
+        <p>📞 رقم الطلبات: 0531599866</p>
+        
+      </div>
+    </div>
+
+    <div id="menuPage">
+      <a href="#" class="backBtn" id="backBtn">⬅ العودة</a>
+      <h2>قائمة الطعام</h2>
+      
+<!-- المربع في الصفحة الرئيسية -->
+<a id="menuLink" class="tile" href="mnu.html">
+  <span><span class="emoji">🍽</span> قائمة الطعام</span>
+</a>
+
+
+
+    </div>
+  </main>
+
+  <script>
+    const settings = {
+      mapUrl: "https://maps.app.goo.gl/FZFki2wXQJHm2Kgi6"
+    };
+
+    const mapA = document.getElementById('mapLink');
+    const menuA = document.getElementById('menuLink');
+    const homePage = document.getElementById('homePage');
+    const menuPage = document.getElementById('menuPage');
+    const backBtn = document.getElementById('backBtn');
+
+    if (settings.mapUrl) mapA.href = settings.mapUrl;
+
+    menuA.addEventListener('click', e => {
+      e.preventDefault();
+      homePage.style.display = 'none';
+      menuPage.classList.add('active');
+    });
+
+    backBtn.addEventListener('click', e => {
+      e.preventDefault();
+      menuPage.classList.remove('active');
+      homePage.style.display = 'block';
+    });
+
+    window.addEventListener('load', () => {
+      const tiles = document.querySelectorAll('.tile');
+      tiles.forEach((tile, i) => {
+        setTimeout(() => {
+          tile.classList.add('show');
+        }, i * 300);
+      });
+    });
+
+
+
+  </script>
+</body>
+</html>

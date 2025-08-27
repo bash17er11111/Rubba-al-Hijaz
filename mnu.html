@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>قائمة الطعام</title>
+<style>
+body {
+  font-family: system-ui, sans-serif;
+  margin: 0;
+  background: linear-gradient(135deg, #ffd166 0%, #d90429 100%);
+}
+header {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px;
+  background: #fff3;
+  position: sticky;
+  top: 0;
+  backdrop-filter: blur(6px);
+  z-index: 10;
+}
+header button {
+  background: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s;
+}
+header button.active,
+header button:hover {
+  background: #ff6f61;
+  color: #fff;
+}
+.menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(180px,1fr));
+  gap: 16px;
+  padding: 20px;
+}
+.card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  cursor: pointer;
+  transition: transform .2s;
+}
+.card:hover { transform: translateY(-4px); }
+.card img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+}
+.card .info {
+  padding: 10px;
+}
+.card .name { font-weight: 600; font-size: 16px; margin-bottom:4px; }
+.card .price { font-weight: 700; color: #d90429; }
+.card .cal { font-size: 13px; color: #333; }
+
+/* مودال */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+.modal.active { display: flex; }
+.modal-content {
+  background: #fff;
+  max-width: 700px;
+  width: 90%;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  animation: pop .3s ease;
+}
+.modal-content img {
+  width: 50%;
+  border-radius: 12px;
+  object-fit: cover;
+}
+.modal-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.modal-info .name { font-weight:700; font-size:20px; }
+.modal-info .price { font-size: 20px; color:#d90429; }
+.modal-info .cal { font-size: 16px; color:#444; }
+.modal-info .desc { font-size: 15px; color:#222; line-height:1.4; }
+.close {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  background: #d90429;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-size: 18px;
+  cursor: pointer;
+}
+@keyframes pop {
+  from { transform: scale(.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@media (max-width:600px){
+  .modal-content { flex-direction: column; }
+  .modal-content img { width: 100%; height: 200px; }
+}
+</style>
+</head>
+<body>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<header>
+  <button class="filter-btn active" data-filter="all">الكل</button>
+  <button class="filter-btn" data-filter="main">الأطباق الرئيسية</button>
+  <button class="filter-btn" data-filter="stew">الإيدامات</button>
+  <button class="filter-btn" data-filter="side">الإضافات</button>
+</header>
+
+
+<!-- ضع هذا الزر في أي مكان في الصفحة، عادة أعلى أو أسفل الصفحة -->
+<button id="back-btn" style="
+  padding: 10px 20px;
+  background-color: #d90429;
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  transition: transform 0.2s, background-color 0.2s;
+">
+  العودة للصفحة الرئيسية
+</button>
+
+<script>
+document.getElementById('back-btn').addEventListener('click', () => {
+  // عدل الرابط التالي للصفحة الرئيسية الحقيقية
+  window.location.href = 'index.html';
+});
+</script>
+
+
+
+
+
+
+
+
+
+
+
+<div class="menu">
+  <!-- مثال على جميع الكاردات -->
+  <!-- الأطباق الرئيسية (10 أصناف) -->
+  <div class="card" data-category="main" data-name="حبة شواية مع الرز" data-price="40 ر.س" data-cal="3350 سعرة" data-desc="" data-img="حبة مع الرز.jpeg">
+    <img src="حبة مع الرز.jpeg" alt="">
+    <div class="info">
+      <div class="name">حبة شواية مع الرز</div>
+      <div class="price">40 ر.س</div>
+      <div class="cal">3350 سعرة</div>
+    </div>
+  </div>
+  <div class="card" data-category="main" data-name="نص شواية مع الرز " data-price="20 ر.س" data-cal="1525 سعرة" data-desc="" data-img="نص مع الرز.jpg">
+    <img src="نص مع الرز.jpg" alt="">
+    <div class="info">
+      <div class="name">نص شواية مع الرز</div>
+      <div class="price">20 ر.س</div>
+      <div class="cal">1525 سعرة</div>
+    </div>
+  </div>
+  <div class="card" data-category="main" data-name="حبة على الفحم مع الرز" data-price="42 ر.س" data-cal="3200 سعرة" data-desc="" data-img="حبة فحم.jpeg">
+    <img src="حبة فحم.jpeg" alt="">
+    <div class="info">
+      <div class="name">حبة على الفحم مع الرز</div>
+      <div class="price">42 ر.س</div>
+      <div class="cal">3200 سعرة</div>
+    </div>
+  </div>
+  <div class="card" data-category="main" data-name="نص حبة على الفحم مع الرز " data-price="21 ر.س" data-cal="1625 سعرة" data-desc="" data-img="نص فحم.jpeg">
+    <img src="نص فحم.jpeg" alt="">
+    <div class="info">
+      <div class="name">نص حبة على الفحم مع الرز</div>
+      <div class="price">21 ر.س</div>
+      <div class="cal">1620 سعرة</div>
+    </div>
+  </div>
+  <div class="card" data-category="main" data-name="حبة شواية سادة" data-price="28 ر.س" data-cal="1550 سعرة" data-desc="" data-img="حبة ش سادة.jpg">
+    <img src="حبة ش سادة.jpg" alt="">
+    <div class="info">
+      <div class="name">حبة شواية سادة</div>
+      <div class="price">28 ر.س</div>
+      <div class="cal">1550 سعرة</div>
+    </div>
+  </div>
+  <div class="card" data-category="main" data-name="نص شواية سادة" data-price="14 ر.س" data-cal="760 سعرة" data-desc="" data-img="نص ش سادة.jpeg">
+    <img src="نص ش سادة.jpeg" alt="">
+    <div class="info">
+      <div class="نص شواية سادة">نص شواية سادة</div>
+      <div class="price">14 ر.س</div>
+      <div class="cal">760 سعرة</div>
+    </div>
+  </div>
+  <div class="card" data-category="main" data-name="حبة على الفحم سادة" data-price="30 ر.س" data-cal="1450 سعرة" data-desc="" data-img="حبة ف سادة.jpeg">
+    <img src="حبة ف سادة.jpeg" alt="">
+    <div class="info">
+      <div class="name">حبة على الفحم سادة</div>
+      <div class="price">30 ر.س</div>
+      <div class="cal">1450 سعرة</div>
+    </div>
+  </div>
+  <div class="card" data-category="main" data-name="نص حبة على الفحم سادة" data-price="15 ر.س" data-cal="725 سعرة" data-desc="" data-img="نص ف سادة.webp">
+    <img src="نص ف سادة.webp" alt="">
+    <div class="info">
+      <div class="name">نص حبة على الفحم سادة</div>
+      <div class="price">15 ر.س</div>
+      <div class="cal">725 سعرة</div>
+    </div>
+  </div>
+  <div class="card" data-category="main" data-name="ربع كبسة" data-price="11 ر.س" data-cal="920 سعرة" data-desc="" data-img="ربع.jpeg">
+    <img src="ربع.jpeg" alt="">
+    <div class="info">
+      <div class="name">ربع كبسة</div>
+      <div class="price">11 ر.س</div>
+      <div class="cal">920 سعرة</div>
+    </div>
+  </div>
+  <div class="card" data-category="main" data-name="نفر رز سادة" data-price="6 ر.س" data-cal="650 سعرة" data-desc="" data-img="رز.webp">
+    <img src="رز.webp" alt="">
+    <div class="info">
+      <div class="name">نفر رز سادة</div>
+      <div class="price">6 ر.س</div>
+      <div class="cal">650 سعرة</div>
+    </div>
+  </div>
+
+<!-- الإيدامات (6 أصناف) -->
+<div class="card" data-category="stew" data-name="ايدام مصقع" data-price-large="7 ر.س" data-price-small="5 ر.س" data-cal="250 سعرة" data-desc="" data-img="مصقع.jpeg">
+  <img src="مصقع.jpeg" alt="">
+  <div class="info">
+    <div class="name">ايدام مصقع</div>
+    <div class="price">
+      <span class="price-large" style="color:#d90429;">7 ر.س</span> / 
+      <span class="price-small" style="color:#d90429;">5 ر.س</span>
+    </div>
+    <div class="cal">250 سعرة</div>
+  </div>
+</div>
+
+<div class="card" data-category="stew" data-name="ايدام ملوخية" data-price-large="7 ر.س" data-price-small="5 ر.س" data-cal="120 سعرة" data-desc="" data-img="ملوخيه.jpeg">
+  <img src="ملوخيه.jpeg" alt="">
+  <div class="info">
+    <div class="name">ايدام ملوخية</div>
+    <div class="price">
+      <span class="price-large" style="color:#d90429;">7 ر.س</span> / 
+      <span class="price-small" style="color:#d90429;">5 ر.س</span>
+    </div>
+    <div class="cal">120 سعرة</div>
+  </div>
+</div>
+
+<div class="card" data-category="stew" data-name="ايدام مشكل" data-price-large="7 ر.س" data-price-small="5 ر.س" data-cal="370 سعرة" data-desc="" data-img="مشكل.jpg">
+  <img src="مشكل.jpg" alt="">
+  <div class="info">
+    <div class="name">ايدام مشكل</div>
+    <div class="price">
+      <span class="price-large" style="color:#d90429;">7 ر.س</span> / 
+      <span class="price-small" style="color:#d90429;">5 ر.س</span>
+    </div>
+    <div class="cal">370 سعرة</div>
+  </div>
+</div>
+
+<div class="card" data-category="stew" data-name="ايدام بامية" data-price-large="7 ر.س" data-price-small="5 ر.س" data-cal="360 سعرة" data-desc="" data-img="بامية.jpeg">
+  <img src="بامية.jpeg" alt="">
+  <div class="info">
+    <div class="name">ايدام بامية</div>
+    <div class="price">
+      <span class="price-large" style="color:#d90429;">7 ر.س</span> / 
+      <span class="price-small" style="color:#d90429;">5 ر.س</span>
+    </div>
+    <div class="cal">360 سعرة</div>
+  </div>
+</div>
+
+<div class="card" data-category="stew" data-name="ايدام بطاطس" data-price-large="7 ر.س" data-price-small="5 ر.س" data-cal="320 سعرة" data-desc="" data-img="بطاطس.jpeg">
+  <img src="بطاطس.jpeg" alt="">
+  <div class="info">
+    <div class="name">ايدام بطاطس</div>
+    <div class="price">
+      <span class="price-large" style="color:#d90429;">7 ر.س</span> / 
+      <span class="price-small" style="color:#d90429;">5 ر.س</span>
+    </div>
+    <div class="cal">320 سعرة</div>
+  </div>
+</div>
+
+<div class="card" data-category="stew" data-name="ايدام دجاج" data-price-large="12 ر.س" data-price-small="8 ر.س" data-cal="450 سعرة" data-desc="" data-img="دجاج.jpeg">
+  <img src="دجاج.jpeg" alt="">
+  <div class="info">
+    <div class="name">ايدام دجاج</div>
+    <div class="price">
+      <span class="price-large" style="color:#d90429;">12 ر.س</span> / 
+      <span class="price-small" style="color:#d90429;">8 ر.س</span>
+    </div>
+    <div class="cal">450 سعرة</div>
+  </div>
+</div>
+
+
+  <!-- الإضافات (4 أصناف) -->
+  <div class="card" data-category="side" data-name="حلى" data-price="6 ر.س" data-cal="185 سعرة" data-desc="" data-img="حلى.jpg">
+    <img src="حلى.jpg" alt="">
+    <div class="info">
+      <div class="name">حلى</div>
+      <div class="price">6 ر.س</div>
+      <div class="cal">185 سعرة</div>
+    </div>
+  </div>
+  <div class="card" data-category="side" data-name="جيلي" data-price="5 ر.س" data-cal="120 سعرة" data-desc="" data-img="جيلي.jpg">
+    <img src="جيلي.jpg" alt="">
+    <div class="info">
+      <div class="name">جيلي</div>
+      <div class="price">5 ر.س</div>
+      <div class="cal">120 سعرة</div>
+    </div>
+  </div>
+  <div class="card" data-category="side" data-name="سلطة حارة" data-price="3 ر.س" data-cal="20 سعرة" data-desc="" data-img="سلطة حار.webp">
+    <img src="سلطة حار.webp" alt="">
+    <div class="info">
+      <div class="name">سلطة حارة</div>
+      <div class="price">3 ر.س</div>
+      <div class="cal">20 سعرة</div>
+    </div>
+  </div>
+  <div class="card" data-category="side" data-name="سلطة لبن" data-price="3 ر.س" data-cal="10 سعرة" data-desc="" data-img="سلطة لبن.jpeg">
+    <img src="سلطة لبن.jpeg" alt="">
+    <div class="info">
+      <div class="name">سلطة لبن</div>
+      <div class="price">3 ر.س</div>
+      <div class="cal">10 سعرة</div>
+    </div>
+  </div>
+
+  
+
+<!-- مودال -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <img src="" alt="" id="modal-img">
+    <div class="modal-info">
+      <div class="name" id="modal-name"></div>
+      <div class="price" id="modal-price"></div>
+      <div class="cal" id="modal-cal"></div>
+      <div class="desc" id="modal-desc"></div>
+    </div>
+    <button class="close" id="modal-close">×</button>
+  </div>
+</div>
+
+<script>
+const filterBtns = document.querySelectorAll('.filter-btn');
+const cards = document.querySelectorAll('.card');
+const modal = document.getElementById('modal');
+const modalImg = document.getElementById('modal-img');
+const modalName = document.getElementById('modal-name');
+const modalPrice = document.getElementById('modal-price');
+const modalCal = document.getElementById('modal-cal');
+const modalDesc = document.getElementById('modal-desc');
+const modalClose = document.getElementById('modal-close');
+
+// فلترة
+filterBtns.forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    filterBtns.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    cards.forEach(c=>{
+      if(filter==='all' || c.dataset.category===filter) c.style.display='block';
+      else c.style.display='none';
+    });
+  });
+});
+
+// فتح المودال
+cards.forEach(c=>{
+  c.addEventListener('click', ()=>{
+    modal.classList.add('active');
+    modalImg.src = c.dataset.img;
+    modalName.textContent = c.dataset.name;
+    modalPrice.textContent = c.dataset.price;
+    modalCal.textContent = c.dataset.cal;
+    modalDesc.textContent = c.dataset.desc;
+  });
+});
+
+modalClose.addEventListener('click', ()=> modal.classList.remove('active'));
+modal.addEventListener('click', e=> { if(e.target===modal) modal.classList.remove('active'); });
+</script>
+
+
+<!-- ضع هذا بعد جميع الأصناف وقبل المودال أو أي سكربت -->
+<div id="order-number" style="
+  text-align: center; 
+  margin: 30px auto; 
+  padding: 12px 20px; 
+  max-width: 300px; 
+  background: #ffd166; 
+  color: #d90429; 
+  font-size: 16px; 
+  font-weight: 600; 
+  border-radius: 12px; 
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+">
+  رقم الطلبات: 0531599866
+</div>
+
+<script>
+const orderDiv = document.getElementById('order-number');
+orderDiv.addEventListener('click', () => {
+  const number = '+966 123 456 789';
+  if(confirm('هل تريد نسخ رقم الطلبات؟')) {
+    navigator.clipboard.writeText(number).then(() => {
+      alert('تم نسخ الرقم إلى الحافظة!');
+    }).catch(() => {
+      alert('حدث خطأ ولم يتم نسخ الرقم.');
+    });
+  }
+});
+</script>
+
+
+</body>
+</html>
